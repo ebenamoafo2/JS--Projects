@@ -54,17 +54,33 @@ console.log(generateNewColor());
 
 // Select the first button element on the page
 const btn = document.querySelector('button');
+btn.style.margin = "10px";
+btn.style.padding ="10px";
 
 // Change all grid box colors to a random color when hovering over the button
 btn.addEventListener('click', function() {
     divs.forEach((div) => {
         div.addEventListener('mouseover', function (){
             div.style.backgroundColor = generateNewColor();
+            
         } )
         
     });
      
 
+});
+
+
+const resetbtn = document.querySelector('#resetBtn');
+resetbtn.style.margin ="10px";
+resetbtn.style.padding ="10px";
+resetbtn.addEventListener('click', function () {
+    divs.forEach(box => {
+        box.style.backgroundColor = "aliceblue"; // back to default
+    });
+
+    // Reset back to default black mode
+    currentColor = "black";
 });
 
 
