@@ -6,27 +6,28 @@ container.style.flexWrap = "wrap";
 // Array to hold all grid divs
 const divs = [];
 
+//Current color (starts as black)
+let currentColor = 'black';
+
 // Create a 16x16 grid of divs
 for (let i = 0; i < 16; i++) {
     for (let j = 0; j < 16; j++) {
         const newDiv = document.createElement('div');
+        newDiv.style.width = "30px";
+        newDiv.style.height = "30px";
+        newDiv.style.margin = "2px";
+        newDiv.style.border = "1px solid #ddd";
+        newDiv.style.background = "aliceblue";
+        newDiv.style.padding ="5px";
+        // Use whatever the current color is
+        newDiv.addEventListener('mouseover', function() {
+            newDiv.style.backgroundColor = currentColor;
+        });
+
         divs.push(newDiv);
+        container.appendChild(newDiv);
     }
 }
-
-// Style each div and add mouseover event to change color to black
-divs.forEach((div) => {
-    div.style.width = "30px";
-    div.style.height = "30px";
-    div.style.margin = "2px";
-    div.style.border = "1px solid #ddd";
-    div.style.padding = "5px";
-    div.style.background = "aliceblue";
-    div.addEventListener('mouseover', function() {
-        div.style.backgroundColor = "black";
-    });
-    container.appendChild(div);
-});
 
 // Add the grid container to the document body
 document.body.appendChild(container);
@@ -55,14 +56,20 @@ console.log(generateNewColor());
 const btn = document.querySelector('button');
 
 // Change all grid box colors to a random color when hovering over the button
-btn.addEventListener('mouseover', function() {
-    const newColor = generateNewColor();
-    divs.forEach((box) => {
-        box.style.backgroundColor = newColor;
+btn.addEventListener('click', function() {
+    divs.forEach((div) => {
+        div.addEventListener('mouseover', function (){
+            div.style.backgroundColor = generateNewColor();
+        } )
+        
     });
+     
+
 });
 
-//fix logic tommorrow
+
+
+
 
 
 
